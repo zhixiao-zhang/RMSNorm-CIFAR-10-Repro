@@ -1,0 +1,13 @@
+# Dataset and ZCA cache (re-created by data.py)
+data/
+
+# Smoke-test outputs and model weights
+runs_smoke/
+runs/*/model.pt
+
+# Python
+__pycache__/
+*.pyc
+
+# Office lock files
+~$*
