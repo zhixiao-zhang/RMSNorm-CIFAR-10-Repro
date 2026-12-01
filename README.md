@@ -1,5 +1,23 @@
 # Reproducing RMSNorm on CIFAR-10 (ConvPool-CNN-C)
 
+**Group members:**
+- Oscar Fang ([GitHub](https://github.com/cjsrxzdyzds))
+- Zhixiao Zhang ([GitHub](https://github.com/zhixiao-zhang))
+
+## Summary
+
+This project reproduces the CIFAR-10 experiment from *Root Mean Square Layer
+Normalization* (Zhang & Sennrich, NeurIPS 2019) in PyTorch. RMSNorm simplifies
+LayerNorm by dropping mean subtraction and rescaling by the root mean square
+only. The paper reports that this keeps accuracy while cutting normalization cost.
+
+We train the paper's ConvPool-CNN-C in three variants: no normalization,
+LayerNorm, and RMSNorm. We compare them on test error, convergence, and GPU
+training time per epoch on an NVIDIA RTX 5060, and use profiling to measure
+the overhead of the normalization layers. The target numbers are the
+paper's Table 10 (test error / seconds per epoch on an RTX 2080 Ti):
+Baseline 8.96% / 21, LayerNorm 10.49% / 39, RMSNorm 8.83% / 31.
+
 | File | Purpose |
 |---|---|
 | `models.py` | ConvPool-CNN-C with `none` / `layernorm` / `rmsnorm` |
@@ -31,9 +49,6 @@ Not stated in the paper, taken from the code the paper says it follows
 - Leaky ReLU (slope 0.1); order conv → norm → activation; conv bias removed when a norm is used
 - The final dense layer (10 logits) is normalized too
 - RMSNorm: `x / sqrt(mean(x²) + 1e-6)`; LayerNorm uses the same eps
-
-Paper Table 10 (test error / s per epoch on an RTX 2080 Ti): Baseline 8.96% / 21,
-LayerNorm 10.49% / 39, RMSNorm 8.83% / 31.
 
 ## Deviations / choices to document in the report
 - PyTorch instead of Theano/Lasagne; PyTorch default weight init (the reference code's init was not reproduced).
