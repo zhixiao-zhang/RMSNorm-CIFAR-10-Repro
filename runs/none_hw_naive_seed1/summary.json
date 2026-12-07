@@ -1,0 +1,12 @@
+{
+  "name": "none_hw_naive_seed1",
+  "norm": "none",
+  "norm_dims": "hw",
+  "impl": "naive",
+  "final_test_error": 0.0985,
+  "best_test_error": 0.0971,
+  "final_train_error": 0.00138,
+  "mean_epoch_time_s": 11.691640929145512,
+  "std_epoch_time_s": 0.1965331367657488,
+  "total_train_time_s": 2339.5535627999343
+}

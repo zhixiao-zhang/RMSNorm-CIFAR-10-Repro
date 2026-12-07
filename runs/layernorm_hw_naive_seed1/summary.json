@@ -1,0 +1,12 @@
+{
+  "name": "layernorm_hw_naive_seed1",
+  "norm": "layernorm",
+  "norm_dims": "hw",
+  "impl": "naive",
+  "final_test_error": 0.1019,
+  "best_test_error": 0.1004,
+  "final_train_error": 0.00096,
+  "mean_epoch_time_s": 22.251139901004247,
+  "std_epoch_time_s": 0.11347291168475163,
+  "total_train_time_s": 4450.75546649989
+}

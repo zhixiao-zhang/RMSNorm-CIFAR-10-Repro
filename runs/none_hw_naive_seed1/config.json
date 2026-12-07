@@ -1,0 +1,18 @@
+{
+  "norm": "none",
+  "norm_dims": "hw",
+  "impl": "naive",
+  "lr": 0.0003,
+  "epochs": 200,
+  "batch_size": 100,
+  "seed": 1,
+  "subset": 0,
+  "data_dir": "data",
+  "out_dir": "runs",
+  "name": null,
+  "deterministic": false,
+  "no_save": false,
+  "device": "NVIDIA GeForce RTX 5060",
+  "torch": "2.15.0+cu132",
+  "params": 1406794
+}

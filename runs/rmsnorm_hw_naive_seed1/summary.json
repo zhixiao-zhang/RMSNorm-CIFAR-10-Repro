@@ -1,0 +1,12 @@
+{
+  "name": "rmsnorm_hw_naive_seed1",
+  "norm": "rmsnorm",
+  "norm_dims": "hw",
+  "impl": "naive",
+  "final_test_error": 0.082,
+  "best_test_error": 0.082,
+  "final_train_error": 0.00058,
+  "mean_epoch_time_s": 18.7957758432153,
+  "std_epoch_time_s": 0.18943540675994658,
+  "total_train_time_s": 3760.209016999812
+}

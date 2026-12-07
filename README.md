@@ -23,6 +23,7 @@ Baseline 8.96% / 21, LayerNorm 10.49% / 39, RMSNorm 8.83% / 31.
 | `models.py` | ConvPool-CNN-C with `none` / `layernorm` / `rmsnorm` |
 | `data.py` | CIFAR-10 download, `(x-127.5)/128` scaling, ZCA whitening (cached to `data/cifar10_zca.pt`) |
 | `train.py` | Training loop, per-epoch CSV log with GPU-synced epoch time |
+| `summarize_results.py` | Training curves and results table vs. the paper, from `runs/` |
 | `profile_norm.py` | GPU profiling of normalization cost (step timing, per-layer benchmark, kernel tables) |
 
 ## Run
@@ -36,6 +37,27 @@ python train.py --norm rmsnorm
 Quick smoke test: `python train.py --norm rmsnorm --epochs 2 --subset 5000 --no-save`
 
 Outputs go to `runs/<norm>_<dims>_<impl>_seed<k>/`: `config.json`, `log.csv`, `summary.json`, `model.pt`.
+
+## Results
+
+```bash
+python summarize_results.py
+```
+
+Reads every finished run in `runs/` (several seeds of a variant are averaged) and writes
+`results/summary.md`, `results/summary.csv`, `results/convergence.png` and `results/final_vs_paper.png`.
+
+First run (seed 1, 200 epochs, RTX 5060):
+
+| Model | Final test error | Paper | Epochs to < 12% | Epoch time | vs LayerNorm (paper) |
+|---|---|---|---|---|---|
+| No norm | 9.85% | 8.96% | 58 | 11.6 s | 0.52× (0.54×) |
+| LayerNorm | 10.19% | 10.49% | 66 | 22.3 s | 1.00× (1.00×) |
+| RMSNorm | **8.20%** | 8.83% | 28 | 18.8 s | 0.85× (0.79×) |
+
+![Convergence](results/convergence.png)
+
+![Reproduction vs. paper](results/final_vs_paper.png)
 
 ## Profiling
 

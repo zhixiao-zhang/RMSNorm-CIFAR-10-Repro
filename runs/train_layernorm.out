@@ -1,0 +1,260 @@
+Device: NVIDIA GeForce RTX 5060 | torch 2.15.0+cu132
+ConvPoolCNNC(
+  (features): Sequential(
+    (0): ConvBlock(
+      (conv): Conv2d(3, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      (norm): LayerNorm(96, norm_dims=hw, impl=naive, eps=1e-06)
+    )
+    (1): ConvBlock(
+      (conv): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      (norm): LayerNorm(96, norm_dims=hw, impl=naive, eps=1e-06)
+    )
+    (2): ConvBlock(
+      (conv): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      (norm): LayerNorm(96, norm_dims=hw, impl=naive, eps=1e-06)
+    )
+    (3): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+    (4): Dropout(p=0.5, inplace=False)
+    (5): ConvBlock(
+      (conv): Conv2d(96, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      (norm): LayerNorm(192, norm_dims=hw, impl=naive, eps=1e-06)
+    )
+    (6): ConvBlock(
+      (conv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      (norm): LayerNorm(192, norm_dims=hw, impl=naive, eps=1e-06)
+    )
+    (7): ConvBlock(
+      (conv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      (norm): LayerNorm(192, norm_dims=hw, impl=naive, eps=1e-06)
+    )
+    (8): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+    (9): Dropout(p=0.5, inplace=False)
+    (10): ConvBlock(
+      (conv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), bias=False)
+      (norm): LayerNorm(192, norm_dims=hw, impl=naive, eps=1e-06)
+    )
+    (11): ConvBlock(
+      (conv): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (norm): LayerNorm(192, norm_dims=hw, impl=naive, eps=1e-06)
+    )
+    (12): ConvBlock(
+      (conv): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (norm): LayerNorm(192, norm_dims=hw, impl=naive, eps=1e-06)
+    )
+  )
+  (fc): Linear(in_features=192, out_features=10, bias=False)
+  (fc_norm): LayerNorm(10, norm_dims=hw, impl=naive, eps=1e-06)
+)
+Parameters: 1,408,244
+[layernorm_hw_naive_seed1] epoch   1/200 lr 3.00e-03 | train loss 2.1973 err 80.86% | test loss 1.8322 err 69.91% | 22.8s
+[layernorm_hw_naive_seed1] epoch   2/200 lr 3.00e-03 | train loss 1.5824 err 57.11% | test loss 1.3480 err 48.41% | 21.9s
+[layernorm_hw_naive_seed1] epoch   3/200 lr 3.00e-03 | train loss 1.2001 err 41.66% | test loss 1.0329 err 36.90% | 21.9s
+[layernorm_hw_naive_seed1] epoch   4/200 lr 3.00e-03 | train loss 0.9936 err 34.00% | test loss 0.8417 err 28.13% | 21.9s
+[layernorm_hw_naive_seed1] epoch   5/200 lr 3.00e-03 | train loss 0.8364 err 28.36% | test loss 0.7073 err 23.34% | 21.9s
+[layernorm_hw_naive_seed1] epoch   6/200 lr 3.00e-03 | train loss 0.7392 err 25.01% | test loss 0.6569 err 22.04% | 21.9s
+[layernorm_hw_naive_seed1] epoch   7/200 lr 3.00e-03 | train loss 0.6567 err 21.98% | test loss 0.6922 err 22.95% | 21.9s
+[layernorm_hw_naive_seed1] epoch   8/200 lr 3.00e-03 | train loss 0.5987 err 20.16% | test loss 0.6068 err 20.23% | 21.9s
+[layernorm_hw_naive_seed1] epoch   9/200 lr 3.00e-03 | train loss 0.5548 err 18.59% | test loss 0.5605 err 18.08% | 21.9s
+[layernorm_hw_naive_seed1] epoch  10/200 lr 3.00e-03 | train loss 0.5117 err 17.26% | test loss 0.5422 err 17.81% | 21.9s
+[layernorm_hw_naive_seed1] epoch  11/200 lr 3.00e-03 | train loss 0.4774 err 15.93% | test loss 0.5176 err 17.11% | 21.9s
+[layernorm_hw_naive_seed1] epoch  12/200 lr 3.00e-03 | train loss 0.4509 err 15.14% | test loss 0.5179 err 16.90% | 21.9s
+[layernorm_hw_naive_seed1] epoch  13/200 lr 3.00e-03 | train loss 0.4362 err 14.72% | test loss 0.4954 err 16.17% | 22.0s
+[layernorm_hw_naive_seed1] epoch  14/200 lr 3.00e-03 | train loss 0.4004 err 13.53% | test loss 0.5295 err 16.48% | 22.0s
+[layernorm_hw_naive_seed1] epoch  15/200 lr 3.00e-03 | train loss 0.3814 err 12.86% | test loss 0.4983 err 16.24% | 22.8s
+[layernorm_hw_naive_seed1] epoch  16/200 lr 3.00e-03 | train loss 0.3577 err 12.13% | test loss 0.4703 err 15.56% | 22.3s
+[layernorm_hw_naive_seed1] epoch  17/200 lr 3.00e-03 | train loss 0.3456 err 11.85% | test loss 0.5064 err 16.23% | 22.3s
+[layernorm_hw_naive_seed1] epoch  18/200 lr 3.00e-03 | train loss 0.3223 err 11.01% | test loss 0.4523 err 14.19% | 22.3s
+[layernorm_hw_naive_seed1] epoch  19/200 lr 3.00e-03 | train loss 0.3135 err 10.66% | test loss 0.4788 err 15.15% | 22.3s
+[layernorm_hw_naive_seed1] epoch  20/200 lr 3.00e-03 | train loss 0.2987 err 10.15% | test loss 0.4703 err 14.93% | 22.3s
+[layernorm_hw_naive_seed1] epoch  21/200 lr 3.00e-03 | train loss 0.2808 err 9.60% | test loss 0.5025 err 15.43% | 22.3s
+[layernorm_hw_naive_seed1] epoch  22/200 lr 3.00e-03 | train loss 0.2706 err 9.34% | test loss 0.4603 err 14.41% | 22.3s
+[layernorm_hw_naive_seed1] epoch  23/200 lr 3.00e-03 | train loss 0.2573 err 8.87% | test loss 0.4787 err 14.56% | 22.3s
+[layernorm_hw_naive_seed1] epoch  24/200 lr 3.00e-03 | train loss 0.2555 err 8.87% | test loss 0.4508 err 13.55% | 22.3s
+[layernorm_hw_naive_seed1] epoch  25/200 lr 3.00e-03 | train loss 0.2410 err 8.28% | test loss 0.4863 err 14.37% | 22.3s
+[layernorm_hw_naive_seed1] epoch  26/200 lr 3.00e-03 | train loss 0.2332 err 8.04% | test loss 0.4944 err 14.69% | 22.3s
+[layernorm_hw_naive_seed1] epoch  27/200 lr 3.00e-03 | train loss 0.2200 err 7.64% | test loss 0.4537 err 13.89% | 22.3s
+[layernorm_hw_naive_seed1] epoch  28/200 lr 3.00e-03 | train loss 0.2122 err 7.32% | test loss 0.4274 err 12.86% | 22.3s
+[layernorm_hw_naive_seed1] epoch  29/200 lr 3.00e-03 | train loss 0.2038 err 7.03% | test loss 0.4916 err 13.84% | 22.3s
+[layernorm_hw_naive_seed1] epoch  30/200 lr 3.00e-03 | train loss 0.1974 err 6.87% | test loss 0.4526 err 13.28% | 22.3s
+[layernorm_hw_naive_seed1] epoch  31/200 lr 3.00e-03 | train loss 0.1946 err 6.81% | test loss 0.4405 err 12.99% | 22.3s
+[layernorm_hw_naive_seed1] epoch  32/200 lr 3.00e-03 | train loss 0.1858 err 6.44% | test loss 0.4734 err 13.94% | 22.3s
+[layernorm_hw_naive_seed1] epoch  33/200 lr 3.00e-03 | train loss 0.1785 err 6.20% | test loss 0.4635 err 13.75% | 22.3s
+[layernorm_hw_naive_seed1] epoch  34/200 lr 3.00e-03 | train loss 0.1716 err 5.96% | test loss 0.4576 err 13.22% | 22.2s
+[layernorm_hw_naive_seed1] epoch  35/200 lr 3.00e-03 | train loss 0.1675 err 5.84% | test loss 0.5016 err 13.96% | 22.3s
+[layernorm_hw_naive_seed1] epoch  36/200 lr 3.00e-03 | train loss 0.1656 err 5.80% | test loss 0.4814 err 13.73% | 22.3s
+[layernorm_hw_naive_seed1] epoch  37/200 lr 3.00e-03 | train loss 0.1599 err 5.57% | test loss 0.4614 err 13.22% | 22.3s
+[layernorm_hw_naive_seed1] epoch  38/200 lr 3.00e-03 | train loss 0.1576 err 5.53% | test loss 0.4812 err 13.06% | 22.3s
+[layernorm_hw_naive_seed1] epoch  39/200 lr 3.00e-03 | train loss 0.1506 err 5.33% | test loss 0.4711 err 12.99% | 22.3s
+[layernorm_hw_naive_seed1] epoch  40/200 lr 3.00e-03 | train loss 0.1465 err 5.16% | test loss 0.4759 err 13.00% | 22.3s
+[layernorm_hw_naive_seed1] epoch  41/200 lr 3.00e-03 | train loss 0.1435 err 4.99% | test loss 0.4860 err 13.42% | 22.3s
+[layernorm_hw_naive_seed1] epoch  42/200 lr 3.00e-03 | train loss 0.1432 err 4.96% | test loss 0.4524 err 12.47% | 22.1s
+[layernorm_hw_naive_seed1] epoch  43/200 lr 3.00e-03 | train loss 0.1302 err 4.51% | test loss 0.4734 err 12.82% | 22.1s
+[layernorm_hw_naive_seed1] epoch  44/200 lr 3.00e-03 | train loss 0.1293 err 4.58% | test loss 0.4716 err 12.59% | 22.1s
+[layernorm_hw_naive_seed1] epoch  45/200 lr 3.00e-03 | train loss 0.1312 err 4.61% | test loss 0.4767 err 12.70% | 22.1s
+[layernorm_hw_naive_seed1] epoch  46/200 lr 3.00e-03 | train loss 0.1254 err 4.40% | test loss 0.4915 err 12.58% | 22.2s
+[layernorm_hw_naive_seed1] epoch  47/200 lr 3.00e-03 | train loss 0.1216 err 4.34% | test loss 0.5010 err 13.13% | 22.1s
+[layernorm_hw_naive_seed1] epoch  48/200 lr 3.00e-03 | train loss 0.1234 err 4.38% | test loss 0.4906 err 12.88% | 22.1s
+[layernorm_hw_naive_seed1] epoch  49/200 lr 3.00e-03 | train loss 0.1192 err 4.20% | test loss 0.4933 err 12.67% | 22.1s
+[layernorm_hw_naive_seed1] epoch  50/200 lr 3.00e-03 | train loss 0.1214 err 4.30% | test loss 0.4709 err 12.65% | 22.1s
+[layernorm_hw_naive_seed1] epoch  51/200 lr 3.00e-03 | train loss 0.1114 err 3.86% | test loss 0.4895 err 12.48% | 22.1s
+[layernorm_hw_naive_seed1] epoch  52/200 lr 3.00e-03 | train loss 0.1087 err 3.82% | test loss 0.4893 err 12.38% | 22.1s
+[layernorm_hw_naive_seed1] epoch  53/200 lr 3.00e-03 | train loss 0.1074 err 3.83% | test loss 0.4846 err 12.72% | 22.1s
+[layernorm_hw_naive_seed1] epoch  54/200 lr 3.00e-03 | train loss 0.1058 err 3.67% | test loss 0.5204 err 13.15% | 22.2s
+[layernorm_hw_naive_seed1] epoch  55/200 lr 3.00e-03 | train loss 0.1071 err 3.76% | test loss 0.5146 err 13.05% | 22.3s
+[layernorm_hw_naive_seed1] epoch  56/200 lr 3.00e-03 | train loss 0.1029 err 3.60% | test loss 0.4917 err 12.65% | 22.3s
+[layernorm_hw_naive_seed1] epoch  57/200 lr 3.00e-03 | train loss 0.1014 err 3.57% | test loss 0.4927 err 12.73% | 22.3s
+[layernorm_hw_naive_seed1] epoch  58/200 lr 3.00e-03 | train loss 0.1044 err 3.60% | test loss 0.4814 err 12.34% | 22.3s
+[layernorm_hw_naive_seed1] epoch  59/200 lr 3.00e-03 | train loss 0.0939 err 3.26% | test loss 0.4987 err 12.78% | 22.6s
+[layernorm_hw_naive_seed1] epoch  60/200 lr 3.00e-03 | train loss 0.0950 err 3.33% | test loss 0.5021 err 12.62% | 22.4s
+[layernorm_hw_naive_seed1] epoch  61/200 lr 3.00e-03 | train loss 0.0965 err 3.38% | test loss 0.4817 err 12.19% | 22.3s
+[layernorm_hw_naive_seed1] epoch  62/200 lr 3.00e-03 | train loss 0.0929 err 3.21% | test loss 0.5556 err 14.03% | 22.3s
+[layernorm_hw_naive_seed1] epoch  63/200 lr 3.00e-03 | train loss 0.0892 err 3.13% | test loss 0.5573 err 13.23% | 22.3s
+[layernorm_hw_naive_seed1] epoch  64/200 lr 3.00e-03 | train loss 0.0911 err 3.26% | test loss 0.4820 err 12.03% | 22.3s
+[layernorm_hw_naive_seed1] epoch  65/200 lr 3.00e-03 | train loss 0.0902 err 3.18% | test loss 0.5010 err 12.18% | 22.3s
+[layernorm_hw_naive_seed1] epoch  66/200 lr 3.00e-03 | train loss 0.0933 err 3.22% | test loss 0.4709 err 11.54% | 22.3s
+[layernorm_hw_naive_seed1] epoch  67/200 lr 3.00e-03 | train loss 0.0877 err 3.12% | test loss 0.5131 err 12.53% | 22.3s
+[layernorm_hw_naive_seed1] epoch  68/200 lr 3.00e-03 | train loss 0.0831 err 2.93% | test loss 0.5211 err 12.74% | 22.3s
+[layernorm_hw_naive_seed1] epoch  69/200 lr 3.00e-03 | train loss 0.0858 err 2.93% | test loss 0.5059 err 11.92% | 22.3s
+[layernorm_hw_naive_seed1] epoch  70/200 lr 3.00e-03 | train loss 0.0820 err 2.89% | test loss 0.5296 err 12.51% | 22.3s
+[layernorm_hw_naive_seed1] epoch  71/200 lr 3.00e-03 | train loss 0.0803 err 2.81% | test loss 0.5285 err 12.92% | 22.3s
+[layernorm_hw_naive_seed1] epoch  72/200 lr 3.00e-03 | train loss 0.0823 err 2.92% | test loss 0.4888 err 11.58% | 22.3s
+[layernorm_hw_naive_seed1] epoch  73/200 lr 3.00e-03 | train loss 0.0739 err 2.59% | test loss 0.5069 err 12.04% | 22.3s
+[layernorm_hw_naive_seed1] epoch  74/200 lr 3.00e-03 | train loss 0.0794 err 2.72% | test loss 0.5185 err 12.36% | 22.3s
+[layernorm_hw_naive_seed1] epoch  75/200 lr 3.00e-03 | train loss 0.0806 err 2.80% | test loss 0.5001 err 12.14% | 22.3s
+[layernorm_hw_naive_seed1] epoch  76/200 lr 3.00e-03 | train loss 0.0738 err 2.58% | test loss 0.5469 err 12.91% | 22.3s
+[layernorm_hw_naive_seed1] epoch  77/200 lr 3.00e-03 | train loss 0.0803 err 2.81% | test loss 0.5049 err 12.18% | 22.3s
+[layernorm_hw_naive_seed1] epoch  78/200 lr 3.00e-03 | train loss 0.0789 err 2.76% | test loss 0.5580 err 12.71% | 22.3s
+[layernorm_hw_naive_seed1] epoch  79/200 lr 3.00e-03 | train loss 0.0721 err 2.45% | test loss 0.5253 err 12.05% | 22.3s
+[layernorm_hw_naive_seed1] epoch  80/200 lr 3.00e-03 | train loss 0.0728 err 2.53% | test loss 0.5231 err 12.34% | 22.3s
+[layernorm_hw_naive_seed1] epoch  81/200 lr 3.00e-03 | train loss 0.0673 err 2.28% | test loss 0.5166 err 11.87% | 22.3s
+[layernorm_hw_naive_seed1] epoch  82/200 lr 3.00e-03 | train loss 0.0725 err 2.56% | test loss 0.5210 err 11.94% | 22.3s
+[layernorm_hw_naive_seed1] epoch  83/200 lr 3.00e-03 | train loss 0.0727 err 2.54% | test loss 0.5220 err 12.03% | 22.3s
+[layernorm_hw_naive_seed1] epoch  84/200 lr 3.00e-03 | train loss 0.0719 err 2.52% | test loss 0.5020 err 11.82% | 22.3s
+[layernorm_hw_naive_seed1] epoch  85/200 lr 3.00e-03 | train loss 0.0665 err 2.33% | test loss 0.5201 err 11.84% | 22.3s
+[layernorm_hw_naive_seed1] epoch  86/200 lr 3.00e-03 | train loss 0.0655 err 2.34% | test loss 0.5476 err 11.98% | 22.3s
+[layernorm_hw_naive_seed1] epoch  87/200 lr 3.00e-03 | train loss 0.0670 err 2.36% | test loss 0.5915 err 12.77% | 22.3s
+[layernorm_hw_naive_seed1] epoch  88/200 lr 3.00e-03 | train loss 0.0665 err 2.36% | test loss 0.5019 err 11.65% | 22.6s
+[layernorm_hw_naive_seed1] epoch  89/200 lr 3.00e-03 | train loss 0.0663 err 2.38% | test loss 0.5201 err 11.93% | 22.3s
+[layernorm_hw_naive_seed1] epoch  90/200 lr 3.00e-03 | train loss 0.0638 err 2.16% | test loss 0.5747 err 12.55% | 22.3s
+[layernorm_hw_naive_seed1] epoch  91/200 lr 3.00e-03 | train loss 0.0621 err 2.07% | test loss 0.5202 err 11.80% | 22.3s
+[layernorm_hw_naive_seed1] epoch  92/200 lr 3.00e-03 | train loss 0.0708 err 2.56% | test loss 0.5231 err 11.90% | 22.3s
+[layernorm_hw_naive_seed1] epoch  93/200 lr 3.00e-03 | train loss 0.0573 err 1.97% | test loss 0.5213 err 11.67% | 22.3s
+[layernorm_hw_naive_seed1] epoch  94/200 lr 3.00e-03 | train loss 0.0574 err 1.96% | test loss 0.5489 err 12.11% | 22.3s
+[layernorm_hw_naive_seed1] epoch  95/200 lr 3.00e-03 | train loss 0.0647 err 2.26% | test loss 0.5385 err 11.92% | 22.3s
+[layernorm_hw_naive_seed1] epoch  96/200 lr 3.00e-03 | train loss 0.0617 err 2.14% | test loss 0.5741 err 12.66% | 22.3s
+[layernorm_hw_naive_seed1] epoch  97/200 lr 3.00e-03 | train loss 0.0581 err 1.99% | test loss 0.5497 err 12.51% | 22.3s
+[layernorm_hw_naive_seed1] epoch  98/200 lr 3.00e-03 | train loss 0.0607 err 2.06% | test loss 0.5479 err 11.87% | 22.3s
+[layernorm_hw_naive_seed1] epoch  99/200 lr 3.00e-03 | train loss 0.0578 err 1.96% | test loss 0.5221 err 11.89% | 22.3s
+[layernorm_hw_naive_seed1] epoch 100/200 lr 3.00e-03 | train loss 0.0580 err 2.02% | test loss 0.5340 err 11.54% | 22.3s
+[layernorm_hw_naive_seed1] epoch 101/200 lr 3.00e-03 | train loss 0.0597 err 2.09% | test loss 0.5597 err 12.08% | 22.3s
+[layernorm_hw_naive_seed1] epoch 102/200 lr 2.97e-03 | train loss 0.0602 err 2.12% | test loss 0.5435 err 12.06% | 22.3s
+[layernorm_hw_naive_seed1] epoch 103/200 lr 2.94e-03 | train loss 0.0560 err 1.96% | test loss 0.5601 err 11.89% | 22.3s
+[layernorm_hw_naive_seed1] epoch 104/200 lr 2.91e-03 | train loss 0.0554 err 1.87% | test loss 0.5482 err 11.99% | 22.3s
+[layernorm_hw_naive_seed1] epoch 105/200 lr 2.88e-03 | train loss 0.0569 err 1.95% | test loss 0.5523 err 11.84% | 22.3s
+[layernorm_hw_naive_seed1] epoch 106/200 lr 2.85e-03 | train loss 0.0532 err 1.89% | test loss 0.5656 err 12.15% | 22.3s
+[layernorm_hw_naive_seed1] epoch 107/200 lr 2.82e-03 | train loss 0.0531 err 1.85% | test loss 0.5419 err 11.74% | 22.3s
+[layernorm_hw_naive_seed1] epoch 108/200 lr 2.79e-03 | train loss 0.0509 err 1.74% | test loss 0.5648 err 11.96% | 22.3s
+[layernorm_hw_naive_seed1] epoch 109/200 lr 2.76e-03 | train loss 0.0497 err 1.68% | test loss 0.5473 err 11.42% | 22.3s
+[layernorm_hw_naive_seed1] epoch 110/200 lr 2.73e-03 | train loss 0.0521 err 1.79% | test loss 0.5675 err 11.98% | 22.3s
+[layernorm_hw_naive_seed1] epoch 111/200 lr 2.70e-03 | train loss 0.0486 err 1.63% | test loss 0.5577 err 12.23% | 22.3s
+[layernorm_hw_naive_seed1] epoch 112/200 lr 2.67e-03 | train loss 0.0466 err 1.55% | test loss 0.5487 err 11.64% | 22.3s
+[layernorm_hw_naive_seed1] epoch 113/200 lr 2.64e-03 | train loss 0.0463 err 1.59% | test loss 0.5476 err 11.30% | 22.3s
+[layernorm_hw_naive_seed1] epoch 114/200 lr 2.61e-03 | train loss 0.0453 err 1.55% | test loss 0.5821 err 11.98% | 22.3s
+[layernorm_hw_naive_seed1] epoch 115/200 lr 2.58e-03 | train loss 0.0471 err 1.64% | test loss 0.5853 err 11.84% | 22.3s
+[layernorm_hw_naive_seed1] epoch 116/200 lr 2.55e-03 | train loss 0.0449 err 1.55% | test loss 0.5709 err 11.57% | 22.3s
+[layernorm_hw_naive_seed1] epoch 117/200 lr 2.52e-03 | train loss 0.0407 err 1.41% | test loss 0.5274 err 11.17% | 22.3s
+[layernorm_hw_naive_seed1] epoch 118/200 lr 2.49e-03 | train loss 0.0409 err 1.46% | test loss 0.5456 err 11.28% | 22.3s
+[layernorm_hw_naive_seed1] epoch 119/200 lr 2.46e-03 | train loss 0.0401 err 1.38% | test loss 0.5417 err 11.21% | 22.3s
+[layernorm_hw_naive_seed1] epoch 120/200 lr 2.43e-03 | train loss 0.0358 err 1.21% | test loss 0.5373 err 11.02% | 22.3s
+[layernorm_hw_naive_seed1] epoch 121/200 lr 2.40e-03 | train loss 0.0398 err 1.35% | test loss 0.5589 err 11.64% | 22.3s
+[layernorm_hw_naive_seed1] epoch 122/200 lr 2.37e-03 | train loss 0.0395 err 1.37% | test loss 0.5526 err 11.49% | 22.3s
+[layernorm_hw_naive_seed1] epoch 123/200 lr 2.34e-03 | train loss 0.0391 err 1.39% | test loss 0.5687 err 11.92% | 22.3s
+[layernorm_hw_naive_seed1] epoch 124/200 lr 2.31e-03 | train loss 0.0389 err 1.32% | test loss 0.5672 err 11.60% | 22.3s
+[layernorm_hw_naive_seed1] epoch 125/200 lr 2.28e-03 | train loss 0.0357 err 1.23% | test loss 0.5715 err 11.60% | 22.3s
+[layernorm_hw_naive_seed1] epoch 126/200 lr 2.25e-03 | train loss 0.0334 err 1.12% | test loss 0.6162 err 12.24% | 22.3s
+[layernorm_hw_naive_seed1] epoch 127/200 lr 2.22e-03 | train loss 0.0322 err 1.14% | test loss 0.5790 err 11.78% | 22.3s
+[layernorm_hw_naive_seed1] epoch 128/200 lr 2.19e-03 | train loss 0.0311 err 1.08% | test loss 0.5687 err 11.64% | 22.3s
+[layernorm_hw_naive_seed1] epoch 129/200 lr 2.16e-03 | train loss 0.0334 err 1.24% | test loss 0.5657 err 11.17% | 22.3s
+[layernorm_hw_naive_seed1] epoch 130/200 lr 2.13e-03 | train loss 0.0309 err 1.01% | test loss 0.6068 err 11.60% | 22.3s
+[layernorm_hw_naive_seed1] epoch 131/200 lr 2.10e-03 | train loss 0.0315 err 1.14% | test loss 0.5673 err 11.18% | 22.3s
+[layernorm_hw_naive_seed1] epoch 132/200 lr 2.07e-03 | train loss 0.0294 err 0.95% | test loss 0.5804 err 11.41% | 22.3s
+[layernorm_hw_naive_seed1] epoch 133/200 lr 2.04e-03 | train loss 0.0288 err 0.96% | test loss 0.5787 err 11.06% | 22.3s
+[layernorm_hw_naive_seed1] epoch 134/200 lr 2.01e-03 | train loss 0.0315 err 1.09% | test loss 0.5493 err 11.08% | 22.3s
+[layernorm_hw_naive_seed1] epoch 135/200 lr 1.98e-03 | train loss 0.0275 err 0.91% | test loss 0.5724 err 10.95% | 22.3s
+[layernorm_hw_naive_seed1] epoch 136/200 lr 1.95e-03 | train loss 0.0320 err 1.12% | test loss 0.5879 err 11.36% | 22.3s
+[layernorm_hw_naive_seed1] epoch 137/200 lr 1.92e-03 | train loss 0.0255 err 0.85% | test loss 0.5925 err 11.47% | 22.3s
+[layernorm_hw_naive_seed1] epoch 138/200 lr 1.89e-03 | train loss 0.0253 err 0.86% | test loss 0.6035 err 11.19% | 22.3s
+[layernorm_hw_naive_seed1] epoch 139/200 lr 1.86e-03 | train loss 0.0247 err 0.87% | test loss 0.5904 err 11.39% | 22.3s
+[layernorm_hw_naive_seed1] epoch 140/200 lr 1.83e-03 | train loss 0.0260 err 0.85% | test loss 0.5486 err 10.92% | 22.3s
+[layernorm_hw_naive_seed1] epoch 141/200 lr 1.80e-03 | train loss 0.0271 err 0.94% | test loss 0.5819 err 11.49% | 22.3s
+[layernorm_hw_naive_seed1] epoch 142/200 lr 1.77e-03 | train loss 0.0225 err 0.76% | test loss 0.5701 err 10.82% | 22.3s
+[layernorm_hw_naive_seed1] epoch 143/200 lr 1.74e-03 | train loss 0.0215 err 0.69% | test loss 0.5897 err 11.04% | 22.3s
+[layernorm_hw_naive_seed1] epoch 144/200 lr 1.71e-03 | train loss 0.0203 err 0.64% | test loss 0.5963 err 11.08% | 22.3s
+[layernorm_hw_naive_seed1] epoch 145/200 lr 1.68e-03 | train loss 0.0233 err 0.80% | test loss 0.5957 err 11.17% | 22.3s
+[layernorm_hw_naive_seed1] epoch 146/200 lr 1.65e-03 | train loss 0.0220 err 0.73% | test loss 0.5588 err 11.13% | 22.3s
+[layernorm_hw_naive_seed1] epoch 147/200 lr 1.62e-03 | train loss 0.0207 err 0.72% | test loss 0.5917 err 11.02% | 22.3s
+[layernorm_hw_naive_seed1] epoch 148/200 lr 1.59e-03 | train loss 0.0211 err 0.73% | test loss 0.5902 err 11.07% | 22.3s
+[layernorm_hw_naive_seed1] epoch 149/200 lr 1.56e-03 | train loss 0.0202 err 0.67% | test loss 0.5880 err 10.69% | 22.3s
+[layernorm_hw_naive_seed1] epoch 150/200 lr 1.53e-03 | train loss 0.0203 err 0.67% | test loss 0.6042 err 11.33% | 22.3s
+[layernorm_hw_naive_seed1] epoch 151/200 lr 1.50e-03 | train loss 0.0196 err 0.68% | test loss 0.6071 err 11.45% | 22.3s
+[layernorm_hw_naive_seed1] epoch 152/200 lr 1.47e-03 | train loss 0.0191 err 0.63% | test loss 0.5731 err 10.72% | 22.3s
+[layernorm_hw_naive_seed1] epoch 153/200 lr 1.44e-03 | train loss 0.0181 err 0.60% | test loss 0.5800 err 10.97% | 22.2s
+[layernorm_hw_naive_seed1] epoch 154/200 lr 1.41e-03 | train loss 0.0189 err 0.65% | test loss 0.6180 err 11.40% | 22.3s
+[layernorm_hw_naive_seed1] epoch 155/200 lr 1.38e-03 | train loss 0.0164 err 0.56% | test loss 0.5852 err 11.07% | 22.3s
+[layernorm_hw_naive_seed1] epoch 156/200 lr 1.35e-03 | train loss 0.0162 err 0.51% | test loss 0.6074 err 11.39% | 22.3s
+[layernorm_hw_naive_seed1] epoch 157/200 lr 1.32e-03 | train loss 0.0160 err 0.56% | test loss 0.5834 err 11.00% | 22.3s
+[layernorm_hw_naive_seed1] epoch 158/200 lr 1.29e-03 | train loss 0.0136 err 0.44% | test loss 0.5952 err 10.66% | 22.3s
+[layernorm_hw_naive_seed1] epoch 159/200 lr 1.26e-03 | train loss 0.0164 err 0.57% | test loss 0.5957 err 11.31% | 22.3s
+[layernorm_hw_naive_seed1] epoch 160/200 lr 1.23e-03 | train loss 0.0148 err 0.49% | test loss 0.5730 err 10.69% | 22.3s
+[layernorm_hw_naive_seed1] epoch 161/200 lr 1.20e-03 | train loss 0.0131 err 0.42% | test loss 0.5925 err 10.67% | 22.3s
+[layernorm_hw_naive_seed1] epoch 162/200 lr 1.17e-03 | train loss 0.0142 err 0.48% | test loss 0.5829 err 10.83% | 22.3s
+[layernorm_hw_naive_seed1] epoch 163/200 lr 1.14e-03 | train loss 0.0131 err 0.43% | test loss 0.6070 err 11.14% | 22.3s
+[layernorm_hw_naive_seed1] epoch 164/200 lr 1.11e-03 | train loss 0.0133 err 0.43% | test loss 0.5818 err 10.86% | 22.3s
+[layernorm_hw_naive_seed1] epoch 165/200 lr 1.08e-03 | train loss 0.0124 err 0.42% | test loss 0.5835 err 10.57% | 22.3s
+[layernorm_hw_naive_seed1] epoch 166/200 lr 1.05e-03 | train loss 0.0134 err 0.43% | test loss 0.6380 err 11.39% | 22.3s
+[layernorm_hw_naive_seed1] epoch 167/200 lr 1.02e-03 | train loss 0.0110 err 0.36% | test loss 0.5910 err 10.83% | 22.3s
+[layernorm_hw_naive_seed1] epoch 168/200 lr 9.90e-04 | train loss 0.0110 err 0.36% | test loss 0.6074 err 10.79% | 22.3s
+[layernorm_hw_naive_seed1] epoch 169/200 lr 9.60e-04 | train loss 0.0103 err 0.32% | test loss 0.6229 err 11.05% | 22.3s
+[layernorm_hw_naive_seed1] epoch 170/200 lr 9.30e-04 | train loss 0.0113 err 0.36% | test loss 0.6142 err 10.62% | 22.4s
+[layernorm_hw_naive_seed1] epoch 171/200 lr 9.00e-04 | train loss 0.0104 err 0.33% | test loss 0.5991 err 10.44% | 22.3s
+[layernorm_hw_naive_seed1] epoch 172/200 lr 8.70e-04 | train loss 0.0100 err 0.34% | test loss 0.5860 err 10.46% | 22.3s
+[layernorm_hw_naive_seed1] epoch 173/200 lr 8.40e-04 | train loss 0.0089 err 0.28% | test loss 0.6040 err 10.64% | 22.3s
+[layernorm_hw_naive_seed1] epoch 174/200 lr 8.10e-04 | train loss 0.0095 err 0.30% | test loss 0.5971 err 10.50% | 22.3s
+[layernorm_hw_naive_seed1] epoch 175/200 lr 7.80e-04 | train loss 0.0103 err 0.35% | test loss 0.5989 err 10.54% | 22.3s
+[layernorm_hw_naive_seed1] epoch 176/200 lr 7.50e-04 | train loss 0.0093 err 0.32% | test loss 0.5922 err 10.39% | 22.3s
+[layernorm_hw_naive_seed1] epoch 177/200 lr 7.20e-04 | train loss 0.0097 err 0.31% | test loss 0.5745 err 10.43% | 22.3s
+[layernorm_hw_naive_seed1] epoch 178/200 lr 6.90e-04 | train loss 0.0089 err 0.29% | test loss 0.5868 err 10.35% | 22.2s
+[layernorm_hw_naive_seed1] epoch 179/200 lr 6.60e-04 | train loss 0.0059 err 0.18% | test loss 0.5976 err 10.48% | 22.3s
+[layernorm_hw_naive_seed1] epoch 180/200 lr 6.30e-04 | train loss 0.0082 err 0.26% | test loss 0.5955 err 10.46% | 22.3s
+[layernorm_hw_naive_seed1] epoch 181/200 lr 6.00e-04 | train loss 0.0072 err 0.21% | test loss 0.6137 err 10.71% | 22.3s
+[layernorm_hw_naive_seed1] epoch 182/200 lr 5.70e-04 | train loss 0.0062 err 0.19% | test loss 0.5980 err 10.16% | 22.3s
+[layernorm_hw_naive_seed1] epoch 183/200 lr 5.40e-04 | train loss 0.0060 err 0.19% | test loss 0.6070 err 10.49% | 22.3s
+[layernorm_hw_naive_seed1] epoch 184/200 lr 5.10e-04 | train loss 0.0068 err 0.20% | test loss 0.6026 err 10.38% | 22.3s
+[layernorm_hw_naive_seed1] epoch 185/200 lr 4.80e-04 | train loss 0.0056 err 0.16% | test loss 0.5990 err 10.26% | 22.3s
+[layernorm_hw_naive_seed1] epoch 186/200 lr 4.50e-04 | train loss 0.0054 err 0.17% | test loss 0.6187 err 10.49% | 22.3s
+[layernorm_hw_naive_seed1] epoch 187/200 lr 4.20e-04 | train loss 0.0059 err 0.19% | test loss 0.6134 err 10.39% | 22.3s
+[layernorm_hw_naive_seed1] epoch 188/200 lr 3.90e-04 | train loss 0.0051 err 0.15% | test loss 0.6056 err 10.22% | 22.3s
+[layernorm_hw_naive_seed1] epoch 189/200 lr 3.60e-04 | train loss 0.0051 err 0.15% | test loss 0.6076 err 10.19% | 22.3s
+[layernorm_hw_naive_seed1] epoch 190/200 lr 3.30e-04 | train loss 0.0044 err 0.14% | test loss 0.6105 err 10.25% | 22.3s
+[layernorm_hw_naive_seed1] epoch 191/200 lr 3.00e-04 | train loss 0.0046 err 0.12% | test loss 0.6024 err 10.39% | 22.3s
+[layernorm_hw_naive_seed1] epoch 192/200 lr 2.70e-04 | train loss 0.0043 err 0.13% | test loss 0.6096 err 10.07% | 22.3s
+[layernorm_hw_naive_seed1] epoch 193/200 lr 2.40e-04 | train loss 0.0047 err 0.16% | test loss 0.6062 err 10.15% | 22.3s
+[layernorm_hw_naive_seed1] epoch 194/200 lr 2.10e-04 | train loss 0.0038 err 0.11% | test loss 0.6174 err 10.17% | 22.3s
+[layernorm_hw_naive_seed1] epoch 195/200 lr 1.80e-04 | train loss 0.0044 err 0.15% | test loss 0.6068 err 10.04% | 22.3s
+[layernorm_hw_naive_seed1] epoch 196/200 lr 1.50e-04 | train loss 0.0039 err 0.12% | test loss 0.6125 err 10.12% | 22.3s
+[layernorm_hw_naive_seed1] epoch 197/200 lr 1.20e-04 | train loss 0.0042 err 0.13% | test loss 0.6160 err 10.08% | 22.3s
+[layernorm_hw_naive_seed1] epoch 198/200 lr 9.00e-05 | train loss 0.0037 err 0.13% | test loss 0.6088 err 10.15% | 22.3s
+[layernorm_hw_naive_seed1] epoch 199/200 lr 6.00e-05 | train loss 0.0033 err 0.09% | test loss 0.6112 err 10.19% | 22.3s
+[layernorm_hw_naive_seed1] epoch 200/200 lr 3.00e-05 | train loss 0.0034 err 0.10% | test loss 0.6098 err 10.19% | 22.3s
+{
+  "name": "layernorm_hw_naive_seed1",
+  "norm": "layernorm",
+  "norm_dims": "hw",
+  "impl": "naive",
+  "final_test_error": 0.1019,
+  "best_test_error": 0.1004,
+  "final_train_error": 0.00096,
+  "mean_epoch_time_s": 22.251139901004247,
+  "std_epoch_time_s": 0.11347291168475163,
+  "total_train_time_s": 4450.75546649989
+}
