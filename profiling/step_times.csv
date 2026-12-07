@@ -1,0 +1,6 @@
+variant,norm,impl,forward_ms,forward_std,step_ms,step_std
+none,none,naive,7.98142,0.00801,22.90866,0.12781
+layernorm_naive,layernorm,naive,13.76239,0.11446,44.25310,0.85532
+rmsnorm_naive,rmsnorm,naive,11.44114,0.00749,37.24887,0.09426
+layernorm_builtin,layernorm,builtin,10.45391,0.11011,29.45538,0.10217
+rmsnorm_builtin,rmsnorm,builtin,10.15691,0.00625,29.53548,0.40534

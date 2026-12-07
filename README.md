@@ -23,6 +23,7 @@ Baseline 8.96% / 21, LayerNorm 10.49% / 39, RMSNorm 8.83% / 31.
 | `models.py` | ConvPool-CNN-C with `none` / `layernorm` / `rmsnorm` |
 | `data.py` | CIFAR-10 download, `(x-127.5)/128` scaling, ZCA whitening (cached to `data/cifar10_zca.pt`) |
 | `train.py` | Training loop, per-epoch CSV log with GPU-synced epoch time |
+| `profile_norm.py` | GPU profiling of normalization cost (step timing, per-layer benchmark, kernel tables) |
 
 ## Run
 
@@ -35,6 +36,22 @@ python train.py --norm rmsnorm
 Quick smoke test: `python train.py --norm rmsnorm --epochs 2 --subset 5000 --no-save`
 
 Outputs go to `runs/<norm>_<dims>_<impl>_seed<k>/`: `config.json`, `log.csv`, `summary.json`, `model.pt`.
+
+## Profiling
+
+```bash
+python profile_norm.py            # add --trace for Chrome traces
+```
+
+Runs on random data (the cost does not depend on training state), so it does not
+need a trained model. Do not run it while a training job is using the GPU.
+It measures, for none / LayerNorm / RMSNorm with both `naive` and `builtin` implementations:
+1. Forward and full training-step time (CUDA events, mean ± std over repeats); overhead vs. no norm.
+2. Every norm layer in isolation at its real input shape, forward and forward+backward.
+3. `torch.profiler` tables of the top GPU ops per variant.
+
+Results go to `profiling/`: `summary.md`, `step_times.csv`, `layer_bench.csv`,
+`kernels_<variant>.txt`, and `traces/` (with `--trace`).
 
 ## Setup taken from the paper and reference code
 

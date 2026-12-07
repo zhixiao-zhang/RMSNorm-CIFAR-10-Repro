@@ -1,0 +1,34 @@
+# none: top ops over 5 training steps, sorted by GPU time
+
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+autograd::engine::evaluate_function: ConvolutionBack...         0.10%     201.496us         4.27%       8.586ms     190.805us       0.000us         0.00%      63.061ms       1.401ms            45  
+                                   ConvolutionBackward0         0.03%      58.199us         4.17%       8.385ms     186.327us       0.000us         0.00%      63.061ms       1.401ms            45  
+                             aten::convolution_backward         0.70%       1.416ms         4.14%       8.327ms     185.034us      60.192ms        34.78%      63.061ms       1.401ms            45  
+                                          ProfilerStep*         0.00%       0.000us         0.00%       0.000us       0.000us      40.417ms        23.35%      40.417ms       8.083ms             5  
+                                          ProfilerStep*         5.83%      11.722ms        25.13%      50.531ms      10.106ms       0.000us         0.00%      40.337ms       8.067ms             5  
+_ZN7cutlass7Kernel2I42cutlass_80_simt_sgemm_128x32_8...         0.00%       0.000us         0.00%       0.000us       0.000us      36.493ms        21.08%      36.493ms     570.203us            64  
+                                           aten::conv2d         0.03%      65.697us         8.08%      16.242ms     360.924us       0.000us         0.00%      33.634ms     747.417us            45  
+                                      aten::convolution         0.11%     229.296us         8.05%      16.176ms     359.464us       0.000us         0.00%      33.634ms     747.417us            45  
+                                     aten::_convolution         0.13%     256.594us         7.93%      15.947ms     354.369us       0.000us         0.00%      33.634ms     747.417us            45  
+                                aten::cudnn_convolution         0.52%       1.046ms         7.39%      14.858ms     330.180us      29.602ms        17.10%      29.602ms     657.812us            45  
+sm80_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nh...         0.00%       0.000us         0.00%       0.000us       0.000us      17.018ms         9.83%      17.018ms       1.216ms            14  
+_ZN5cudnn17winograd_nonfused22winogradForwardData4x4...         0.00%       0.000us         0.00%       0.000us       0.000us      13.758ms         7.95%      13.758ms     254.779us            54  
+_Z20magma_sgemmEx_kernelIfffLb0ELb1ELi6ELi4ELi6ELi3E...         0.00%       0.000us         0.00%       0.000us       0.000us      11.646ms         6.73%      11.646ms     727.906us            16  
+_ZN5cudnn17winograd_nonfused24winogradForwardOutput4...         0.00%       0.000us         0.00%       0.000us       0.000us      11.113ms         6.42%      11.113ms     205.802us            54  
+_ZN5cudnn17winograd_nonfused21winogradWgradDelta4x4I...         0.00%       0.000us         0.00%       0.000us       0.000us      10.270ms         5.93%      10.270ms     256.756us            40  
+_ZN5cudnn17winograd_nonfused20winogradWgradData4x4If...         0.00%       0.000us         0.00%       0.000us       0.000us       9.447ms         5.46%       9.447ms     236.175us            40  
+_ZN7cutlass7Kernel2I42cutlass_80_simt_sgemm_128x32_8...         0.00%       0.000us         0.00%       0.000us       0.000us       9.309ms         5.38%       9.309ms     423.145us            22  
+_ZN2at6native29vectorized_elementwise_kernelILi4EZZZ...         0.00%       0.000us         0.00%       0.000us       0.000us       9.202ms         5.32%       9.202ms     127.809us            72  
+_ZN2at6native29vectorized_elementwise_kernelILi4EZZZ...         0.00%       0.000us         0.00%       0.000us       0.000us       5.981ms         3.46%       5.981ms      90.623us            66  
+autograd::engine::evaluate_function: LeakyReluBackwa...         0.07%     149.893us         7.07%      14.209ms     315.758us       0.000us         0.00%       5.745ms     127.666us            45  
+                                     LeakyReluBackward0         0.02%      49.300us         6.99%      14.059ms     312.427us       0.000us         0.00%       5.745ms     127.666us            45  
+                              aten::leaky_relu_backward         0.12%     245.323us         6.97%      14.010ms     311.332us       5.745ms         3.32%       5.745ms     127.666us            45  
+_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_22g...         0.00%       0.000us         0.00%       0.000us       0.000us       5.678ms         3.28%       5.678ms      86.031us            66  
+_ZN2at6native13reduce_kernelILi512ELi1ENS0_8ReduceOp...         0.00%       0.000us         0.00%       0.000us       0.000us       4.588ms         2.65%       4.588ms      63.720us            72  
+_ZN2at6native52_GLOBAL__N__71d79c19_19_DilatedMaxPoo...         0.00%       0.000us         0.00%       0.000us       0.000us       4.524ms         2.61%       4.524ms     282.766us            16  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 201.059ms
+Self CUDA time total: 173.084ms
+
