@@ -1,0 +1,290 @@
+
+
+
+
+SLIDE 1 — Reproducing RMSNorm on CIFAR-10
+
+DELIVERY: About 45 seconds. Read only SCRIPT aloud.
+
+KEY TAKEAWAY (presenter cue, not spoken)
+Our reproduction recovered the accuracy ranking and added an implementation-dependent speed finding.
+
+SCRIPT
+Hi everyone. Our project reproduces RMSNorm on CIFAR-10, but the main story today is what we learned by implementing and measuring it ourselves.
+
+The paper gives us the starting point: simplify LayerNorm by removing mean centering, and test whether quality is preserved at lower cost. Our work ports that experiment to PyTorch and adds a comparison between explicit normalization operations and built-in implementations.
+
+We recovered the paper’s qualitative accuracy ranking. Our added finding is that the measured speed advantage nearly disappears with the built-in functions.
+
+We’ll briefly explain the methods, then focus on reconstructing the experiment, what reproduced, and what our profiling revealed.
+
+SOURCES (not spoken)
+https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/tree/dbf521357c079b951bf7cabe67f834326a86220e ; https://arxiv.org/abs/1910.07467
+
+SLIDE 2 — Three ways to handle hidden activations
+
+DELIVERY: About 60 seconds. Read only SCRIPT aloud.
+
+KEY TAKEAWAY (presenter cue, not spoken)
+LayerNorm versus RMSNorm tests the value of centering; no normalization provides a cost and accuracy reference.
+
+SCRIPT
+We compare three ways of handling the same CNN’s activations.
+
+The no-normalization baseline adds no normalization operation inside the network. It still uses the same input preprocessing.
+
+LayerNorm subtracts the mean of a group of activations and divides by its standard deviation. RMSNorm divides by the root mean square without subtracting the mean.
+
+That difference comes from the original paper. Our contribution is to implement these alternatives in the reproduction setup, compare their learning behavior, and test the cost of two implementation paths.
+
+The baseline gives us a reference for the extra cost of normalization. LayerNorm versus RMSNorm is the more focused comparison because they share the same learning rate. The baseline follows the reference protocol’s smaller learning rate.
+
+Before discussing the reproduction choices, let’s make the mathematical difference concrete.
+
+SOURCES (not spoken)
+https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/models.py ; https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/train.py
+
+SLIDE 3 — Centering versus rescaling: a small example
+
+DELIVERY: About 60 seconds. Read only SCRIPT aloud.
+
+KEY TAKEAWAY (presenter cue, not spoken)
+Rescaling does not require subtracting the mean.
+
+SCRIPT
+Suppose a normalization group contains the values two and four.
+
+With no normalization, they stay two and four.
+
+LayerNorm subtracts their mean, three, giving minus one and plus one. Their population standard deviation is one, so dividing by it leaves those values unchanged.
+
+RMSNorm instead divides the original values by the square root of their mean square. That is the square root of ten, giving approximately zero point six three and one point two six.
+
+Both methods rescale the values, but only LayerNorm centers them at zero before the learned affine transformation. This illustration leaves out learned gain and bias and the small stability constant; the code includes them.
+
+That is the background we need from the paper. The reproduction work begins with a separate question: what else must match for the experimental comparison to be meaningful?
+
+SOURCES (not spoken)
+https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/models.py ; numerical example calculated directly from these definitions.
+
+SLIDE 4 — Reconstructing the experiment required code
+
+DELIVERY: About 65 seconds. Read only SCRIPT aloud.
+
+KEY TAKEAWAY (presenter cue, not spoken)
+The executable protocol came from both the paper and its reference code, with port choices documented separately.
+
+SCRIPT
+One practical lesson from the reproduction is that the method’s formula is only part of the experiment.
+
+The paper specifies normalization over height and width, per-channel gain and bias, Adam, and different learning rates for the baseline and normalized models. Our README documents additional settings taken from the reference code: ZCA whitening, input noise, dropout, the two-hundred-epoch schedule, and normalization of the final output layer.
+
+We carried those choices into a shared CNN with nine convolutions and a ten-class classifier. CIFAR-10 supplies fifty thousand training images and ten thousand test images.
+
+We also documented deviations. We use PyTorch’s default initialization and an RTX 5060, rather than the original framework and hardware. An alternative normalization-axis option exists in the code, but we do not have results for it.
+
+This matters because matching the name RMSNorm is not enough to reproduce the experimental conditions.
+
+SOURCES (not spoken)
+https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/README.md ; https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/models.py ; https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/commit/098b17f
+
+SLIDE 5 — Our contribution: training evidence plus profiling
+
+DELIVERY: About 50 seconds. Read only SCRIPT aloud.
+
+KEY TAKEAWAY (presenter cue, not spoken)
+The project adds a profiling experiment alongside the training reproduction.
+
+SCRIPT
+The repository history shows the concrete work behind these findings.
+
+The model and training commits establish a PyTorch implementation with explicit and built-in normalization paths. The later profiling commit adds complete-step timing, isolated-layer benchmarks, and GPU operation tables. The results-analysis commit adds comparisons against the paper, and the final results commit records the first three full training runs.
+
+These artifacts answer different questions. The training logs tell us about accuracy and convergence. The profiler lets us change the normalization implementation and measure its cost separately.
+
+That implementation comparison is our main extension beyond reproducing the paper’s table. First, let’s look at the training protocol and the results that reproduced.
+
+SOURCES (not spoken)
+https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/commit/098b17f ; https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/commit/5c1c384 ; https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/commit/328ec29 ; https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/commit/442012c ; https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/commit/dbf5213
+
+SLIDE 6 — Training and evaluation protocol
+
+DELIVERY: About 60 seconds. Read only SCRIPT aloud.
+
+KEY TAKEAWAY (presenter cue, not spoken)
+Final error, time to a threshold, and cost per epoch answer different questions.
+
+SCRIPT
+Here is the protocol behind our recorded training results.
+
+All three variants use two hundred epochs, Adam, cross-entropy loss, and a batch size of one hundred. Both normalized models use a learning rate of zero point zero zero three. The baseline uses one tenth of that, following the reference setup. Learning rate decays after the first hundred epochs.
+
+We report final test error at epoch two hundred. For convergence, we identify the first crossing of a selected error threshold. For cost, we use median training time over epochs two through two hundred, excluding evaluation.
+
+These are three different measurements: final quality, training needed to reach a target, and cost per epoch.
+
+There is one seed per variant on an RTX 5060. First, which part of the paper’s result carries over to these runs?
+
+SOURCES (not spoken)
+https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/train.py ; https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/results/summary.md
+
+SLIDE 7 — We reproduced the error ordering
+
+DELIVERY: About 55 seconds. Read only SCRIPT aloud.
+
+KEY TAKEAWAY (presenter cue, not spoken)
+The qualitative error ordering reproduced, while the exact values differed.
+
+SCRIPT
+The first finding is successful reproduction of the qualitative error ordering.
+
+The gray bars are the original paper, and the teal bars are our recorded runs. In both, RMSNorm has the lowest error of these three methods, and LayerNorm has the highest.
+
+Our final errors are nine point eight five percent without normalization, ten point one nine with LayerNorm, and eight point two zero with RMSNorm. RMSNorm is one point nine nine percentage points below LayerNorm.
+
+The exact numbers differ from the paper. In particular, our lower RMSNorm error is not evidence of a new algorithmic improvement: the port, initialization, hardware, and random variation differ.
+
+So this slide establishes what reproduced. The next comparison asks how much training each method needed to reach the same error threshold.
+
+SOURCES (not spoken)
+https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/runs/ ; https://arxiv.org/abs/1910.07467 Table 10
+
+SLIDE 8 — RMSNorm reaches 12% error earlier
+
+DELIVERY: About 60 seconds. Read only SCRIPT aloud.
+
+KEY TAKEAWAY (presenter cue, not spoken)
+RMSNorm reached the selected error threshold earlier in both epochs and training time.
+
+SCRIPT
+Our logs let us compare more than the final error.
+
+RMSNorm first reaches test error below twelve percent at epoch twenty-eight. The baseline reaches it at fifty-eight, and LayerNorm at sixty-six.
+
+To make that comparison practical, we sum the recorded training times through each crossing. RMSNorm takes about eight point eight eight minutes. The baseline takes eleven point two four, and LayerNorm takes twenty-four point four two.
+
+So in these runs, RMSNorm reaches this threshold earlier both in epochs and in training time. This is additional analysis of our reproduction logs, not a new normalization method.
+
+The threshold is descriptive, not an early-stopping rule. A first crossing also does not imply the error stays below the threshold afterward.
+
+Now we can separate that convergence result from the cost of an individual epoch.
+
+SOURCES (not spoken)
+https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/runs/*/log.csv
+
+SLIDE 9 — Explicit-op timing follows the paper’s direction
+
+DELIVERY: About 50 seconds. Read only SCRIPT aloud.
+
+KEY TAKEAWAY (presenter cue, not spoken)
+The explicit-op reproduction shows lower RMSNorm epoch cost, consistent in direction with the paper.
+
+SCRIPT
+The explicit implementation also reproduces the direction of the paper’s timing result.
+
+Our no-normalization model takes eleven point six one seconds per epoch. LayerNorm takes twenty-two point two eight seconds, and RMSNorm takes eighteen point eight three. RMSNorm therefore reduces epoch time by fifteen point five percent relative to LayerNorm. The paper reports a twenty point five percent reduction.
+
+Because the hardware and framework differ, we compare relative reductions rather than absolute seconds.
+
+At this point, the reproduction appears to support both quality and efficiency. But the timing claim is still about one implementation. Our profiling experiment asks the additional question: does that advantage survive when we switch from explicit operations to PyTorch’s built-in functions?
+
+SOURCES (not spoken)
+https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/runs/*/log.csv ; https://arxiv.org/abs/1910.07467 Table 10
+
+SLIDE 10 — Our profiling finding: built-in step times tie
+
+DELIVERY: About 70 seconds. Read only SCRIPT aloud.
+
+KEY TAKEAWAY (presenter cue, not spoken)
+Our added benchmark finds nearly equal built-in step times, despite a clear explicit-op gap.
+
+SCRIPT
+This is the central added finding from our reproduction.
+
+The profiling suite measures a full training step, including forward computation, backward computation, and Adam. It uses random inputs, the same network shapes, and CUDA timing.
+
+With explicit operations, LayerNorm takes forty-four point two five milliseconds per step and RMSNorm takes thirty-seven point two five. That is a fifteen point eight percent reduction, consistent with the epoch measurements.
+
+With PyTorch’s built-in functions, the times become twenty-nine point four six and twenty-nine point five four milliseconds. They are effectively tied within the observed timing variation.
+
+The isolated-layer benchmarks show the same pattern: a clear gap for explicit operations and almost equal costs for built-ins.
+
+This extends the reproduction with evidence that the practical advantage depends on the implementation. It does not contradict the paper’s broader observation that speed depends on the framework and hardware. And it does not establish built-in accuracy, because these are performance benchmarks, not full accuracy runs.
+
+SOURCES (not spoken)
+https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/profiling/summary.md ; https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/profiling/step_times.csv ; https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/profile_norm.py ; https://arxiv.org/abs/1910.07467
+
+SLIDE 11 — Limits of the reproduction
+
+DELIVERY: About 60 seconds. Read only SCRIPT aloud.
+
+KEY TAKEAWAY (presenter cue, not spoken)
+The added finding is bounded by the tested implementation, shapes, GPU, and one-seed training results.
+
+SCRIPT
+We should separate what these experiments establish from what remains open.
+
+The accuracy ranking comes from one seed per variant. It needs repeated training runs before we can estimate how stable the difference is. Our port also differs in framework, initialization, and hardware.
+
+The added timing finding is specific to this model’s shapes, batch size, GPU, and PyTorch environment. It does not show that built-in RMSNorm and LayerNorm always have equal cost, nor does it identify one kernel-level cause for the timing result.
+
+The next steps follow directly: repeat seeds, train the built-in variants end to end, and test other normalization axes and workloads. Those experiments would tell us how far our observations generalize.
+
+With that scope clear, we can distinguish the reproduced result from the contribution of our additional measurements.
+
+SOURCES (not spoken)
+https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/README.md ; https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/train.py
+
+SLIDE 12 — What the reproduction adds
+
+DELIVERY: About 65 seconds. Read only SCRIPT aloud.
+
+KEY TAKEAWAY (presenter cue, not spoken)
+Accuracy ranking reproduced; the added profiling experiment made the speed advantage conditional on implementation.
+
+SCRIPT
+Our reproduction adds two kinds of evidence.
+
+First, the qualitative accuracy result carries over to our PyTorch setup. RMSNorm has the lowest final error among the three recorded runs and reaches the selected error threshold earliest.
+
+Second, our added profiling experiment qualifies the efficiency result. RMSNorm is faster with explicit operations, but the advantage nearly disappears with PyTorch’s built-in functions. The isolated-layer and complete-step measurements agree on that pattern.
+
+The key takeaway is: we reproduced the accuracy ranking, while our additional measurements showed that the speed advantage depends on implementation.
+
+That is the value of this reproduction. We did more than compare our numbers with the paper. We established which behavior carried over and tested an implementation choice that changes the practical conclusion.
+
+These are findings for the configuration we measured, with repeated accuracy runs and broader benchmarks still needed. Thank you. We’re happy to take questions.
+
+SOURCES (not spoken)
+https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/results/summary.md ; https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/profiling/summary.md
+
+SLIDE 13 — Appendix: layer cost and complete-step cost
+
+DELIVERY: Optional backup. About 60 seconds. Read only SCRIPT aloud.
+
+KEY TAKEAWAY (presenter cue, not spoken)
+Layer microbenchmarks and full-step measurements provide complementary evidence, not an additive timing breakdown.
+
+SCRIPT
+This backup slide shows why measuring at two levels is useful.
+
+With explicit operations, isolated RMSNorm layers require sixteen point five eight milliseconds for forward and backward, compared with twenty-three point six two for LayerNorm. That is a twenty-nine point eight percent reduction. The full-step reduction is smaller, at fifteen point eight percent, because a step also includes convolution, the optimizer, and other work.
+
+With built-ins, the layer totals are eight point three three and eight point three four milliseconds, while full-step times are also nearly equal.
+
+The layer totals come from separate microbenchmarks at the model’s actual input shapes. They are not an exact additive decomposition of a complete training step. We use the agreement in the comparison as supporting evidence, rather than subtracting these totals to assign every millisecond to one component.
+
+SOURCES (not spoken)
+https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/profiling/summary.md ; https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/profile_norm.py
+
+SLIDE 14 — References
+
+DELIVERY: Optional backup. About 20 seconds. Read only SCRIPT aloud.
+
+SCRIPT
+These are the sources behind the project: the original RMSNorm paper, our project repository, the reference implementations, and the CIFAR-10 dataset documentation.
+
+The paper provides the research question and comparison targets. The repository records the implementation choices and the experimental results discussed today.
+
+SOURCES (not spoken)
+https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/Zhixiao_Oscar_Project_Proposal.docx
