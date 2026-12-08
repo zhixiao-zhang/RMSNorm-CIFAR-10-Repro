@@ -1,0 +1,18 @@
+# Visual presentation assets
+
+Generated with the built-in imagegen tool on December 8, 2026 for the visual restructuring of the RMSNorm presentation.
+
+- `centering.png`: qualitative activation illustration before affine parameters; exact numerical behavior appears separately in an editable number-line chart.
+- `cnn.png`: conceptual CNN overview. The image tiles are illustrations, not actual CIFAR-10 samples. The feature-map stacks do not specify exact layer counts or tensor dimensions.
+
+## Centering illustration prompt
+
+Use case: scientific-educational. Create a refined academic slide illustration, wide 3:2 composition, white/off-white #F8FAFC background, navy #102A43, teal #07868A, muted orange #C27B43. Show a conceptual activation-normalization comparison with two rows. Top row: a small cluster of six vertical orange activation bars above a horizontal baseline, a left-pointing subtle horizontal translation indicator, then a visually centered cluster with bars above and below zero, then smaller centered bars. Bottom row: the same starting positive bars, then smaller positive bars preserving their shape and positive offset. Only text labels: top row 'LayerNorm', 'Center', 'Rescale'; bottom row 'RMSNorm', 'Rescale'. Do not include numeric axes or quantitative claims. Each row flows left to right. The RMSNorm row visibly skips centering, creating clean negative space in the middle. Editorial textbook diagram, crisp flat graphic, large legible labels, no panel borders, no gradients, no fake interface, generous whitespace. This is a qualitative illustration before learned affine parameters. No slide title or footer.
+
+### Correction prompt
+
+Correct this educational diagram precisely. Preserve white background and navy/teal/orange palette and all labels. Top row MUST preserve bar rank/order across normalization. Left input exactly six positive orange bars with proportional heights [2,3,4,3,2,1]. Middle centered bars exactly six signed heights [-0.5,+0.5,+1.5,+0.5,-0.5,-1.5], so bars 1,5,6 point DOWN from the zero baseline, bars 2,3,4 point UP. Right rescaled bars MUST match the middle signed pattern and relative heights, simply smaller. Bottom row input same [2,3,4,3,2,1], output six positive bars with same proportions, smaller. Replace the TWO opposing arrows between top left and middle with ONE right-pointing arrow. Remove rounded navy backgrounds behind method names; render method names in plain navy text. Scientific accuracy and bar order are essential. No additional labels.
+
+## CNN illustration prompt
+
+Use case: scientific-educational. Asset for a university presentation about a CIFAR-10 convolutional neural network experiment. Wide 16:9 white #FAFBFC background, crisp elegant flat textbook illustration in navy #102B46 teal #00858A muted amber. Left to right: a stack of small generic illustrative image tiles showing a cat, airplane, truck (obviously illustrations, not actual dataset samples); several stacked feature-map planes in diminishing spatial size suggesting a CNN; finally a compact group of ten output dots. Clear simple connecting arrows point right. In the middle foreground below feature maps, enlarge one repeated convolution block as three large labeled stages connected left to right, exact labels 'Conv', 'Norm', 'Leaky ReLU'. Highlight only 'Norm' in teal. Under Norm show three separate small labels 'None', 'LayerNorm', 'RMSNorm' as alternatives feeding into Norm. Exact top labels only '32 × 32 image', 'CNN', '10 classes'. No other text, no invented results, no numbers on feature map sizes, no UI cards, no photorealism, no shadows, large readable typography. Leave broad white margin. Educational conceptual architecture, not exact layer-by-layer blueprint.

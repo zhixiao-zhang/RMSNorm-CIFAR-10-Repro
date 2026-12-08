@@ -1,0 +1,182 @@
+SLIDE 1
+
+AUTHORS
+Zhixiao Zhang and Oscar Fang
+
+DELIVERY CUE (not spoken)
+Pause after the title question. Invite a silent prediction. About 50 seconds.
+
+SCRIPT
+Hi everyone. Our project starts with a small question: do we really need to center activations? LayerNorm both subtracts a mean and rescales. RMSNorm removes the centering step. That is a surprisingly small change, so it gives us a concrete experiment: can we keep classification quality while doing less work? We reproduced a CIFAR-10 experiment in PyTorch and then investigated the implementation cost. The first part of the talk builds intuition for the methods. The second part shows what happened when we trained and profiled them. Keep a prediction in mind: if we remove an operation, should the complete training step always get faster?
+
+SOURCES (not spoken)
+https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/README.md
+
+
+SLIDE 2
+
+DELIVERY CUE (not spoken)
+Trace the top row, then the shorter bottom row. About 55 seconds.
+
+SCRIPT
+Read the two rows from left to right. The top row illustrates LayerNorm. First, subtracting the mean moves the activations so their mean is zero. Then dividing by their standard deviation adjusts their scale. The bottom row illustrates RMSNorm. It divides by the root mean square of the input without moving its mean to zero. The shape and signs of this positive input remain intact. Both methods can then apply learned gain and bias. The no-normalization baseline simply leaves the activations unchanged at this point. The important question is whether the centering step buys enough accuracy to justify its cost. The picture describes the mechanism; it does not predict the final classification result.
+
+SOURCES (not spoken)
+https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/models.py
+AI-generated conceptual illustration; reviewed against models.py.
+
+
+SLIDE 3
+
+DELIVERY CUE (not spoken)
+Point to zero on each number line. About 60 seconds.
+
+SCRIPT
+Here is the same idea with just two numbers. Without normalization, two and four stay at two and four. For LayerNorm, the mean is three. Subtracting it gives minus one and one. Their standard deviation is one, so the final values are still minus one and one. For RMSNorm, we square two and four, average them, and take a square root. That gives the square root of ten. Dividing the inputs by that value gives approximately zero point six three and one point two six. Notice that these values are still positive. The number lines use the same scale so you can see the shift directly. This example ignores epsilon and uses unit gain and zero bias to isolate the normalization itself.
+
+SOURCES (not spoken)
+https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/models.py
+
+
+SLIDE 4
+
+DELIVERY CUE (not spoken)
+Use the enlarged block to locate the experimental choice. About 65 seconds.
+
+SCRIPT
+The task is CIFAR-10 image classification. Each input is a small color image, and the model predicts one of ten classes. We use the same ConvPool-CNN-C backbone for all three variants. The enlarged block shows where the choice enters: after convolution and before the leaky ReLU, we either use no normalization, LayerNorm, or RMSNorm. There is also normalization on the final dense output. We trained each variant for two hundred epochs with one seed. The learning rates follow the reference setup: zero point zero zero zero three for no normalization, and zero point zero zero three for the two normalized models. So this is a comparison under the reference protocol, including its learning-rate choices, rather than a claim that only one line of the entire training configuration changes.
+
+SOURCES (not spoken)
+https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/models.py
+https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/train.py
+AI-generated conceptual architecture illustration; sample image tiles are illustrative, not CIFAR-10 examples.
+
+
+SLIDE 5
+
+DELIVERY CUE (not spoken)
+Explain H × W first. Do not read the implementation checklist word for word. About 60 seconds.
+
+SCRIPT
+The formula alone was not enough to reconstruct this experiment. A particularly important detail is the normalization axis. In these convolutional layers, we compute statistics over height and width separately for each sample and channel. The learned gain and bias are per channel. That differs from a common CNN LayerNorm configuration that includes channels in the normalized group. We also reconstructed ZCA preprocessing, training noise, dropout, and the learning-rate schedule using the paper and reference code. Our PyTorch port still has documented deviations, including initialization defaults and the GPU. This matters when we compare absolute error rates and timing with the paper. We are reproducing a stated experimental setup with known differences, not claiming an exact replay of the original software environment.
+
+SOURCES (not spoken)
+https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/models.py
+https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/data.py
+https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/README.md
+
+
+SLIDE 6
+
+DELIVERY CUE (not spoken)
+Start with the teal bars. Then compare their ordering with gray. About 65 seconds.
+
+SCRIPT
+Now we can check the first prediction. The gray bars are the paper results and the teal bars are our runs. Lower test error is better. Our RMSNorm run ends at eight point two zero percent, compared with ten point one nine percent for LayerNorm and nine point eight five percent without normalization. The RMSNorm and LayerNorm difference is one point nine nine percentage points. The ordering matches the paper: RMSNorm has the lowest error, then no normalization, then LayerNorm. However, we only have one seed for each variant. This supports a qualitative reproduction in these recorded runs, not a statistically established ranking across random seeds. It also does not mean normalization always improves accuracy, since the no-normalization run performed better than LayerNorm in this setup.
+
+SOURCES (not spoken)
+https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/results/summary.md
+
+
+SLIDE 7
+
+DELIVERY CUE (not spoken)
+Trace the teal curve to its first crossing, then compare the other crossings. About 65 seconds.
+
+SCRIPT
+The final error is only one view of training. This chart zooms into epochs ten through eighty and shows the original, unsmoothed test-error curves. The horizontal line marks twelve percent error. RMSNorm first crosses below it at epoch twenty-eight. The no-normalization model crosses at fifty-eight, and LayerNorm at sixty-six. These are first crossings, so later fluctuations can move a curve back above the line. We did not use the test set to stop training early. The corresponding accumulated training times are eight point eight eight, eleven point two four, and twenty-four point four two minutes. Epoch count and elapsed time are different measures. In this particular threshold comparison, RMSNorm is ahead on both, even though the no-normalization model has the shortest individual epochs.
+
+SOURCES (not spoken)
+https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/runs/rmsnorm_hw_naive_seed1/log.csv
+https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/runs/layernorm_hw_naive_seed1/log.csv
+https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/runs/none_hw_naive_seed1/log.csv
+
+
+SLIDE 8
+
+DELIVERY CUE (not spoken)
+Pause at the question before advancing. About 65 seconds.
+
+SCRIPT
+With explicit normalization operations, RMSNorm also reduces training time per epoch relative to LayerNorm. The medians are about twenty-two point two eight seconds for LayerNorm and eighteen point eight three seconds for RMSNorm, a reduction of fifteen point five percent. The paper reports a twenty point five percent reduction. Since hardware and frameworks differ, the relative reduction is a more useful comparison than raw seconds. The no-normalization model is still the fastest per epoch, which reminds us that normalization itself adds work. At this point the results seem consistent with the original motivation: remove centering and save time. But there is a second question. What if we keep the normalization definitions and change how the framework implements them? That is what our additional profiling experiment investigates.
+
+SOURCES (not spoken)
+https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/results/summary.md
+https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/results/summary.csv
+
+
+SLIDE 9
+
+DELIVERY CUE (not spoken)
+Let the right-hand pair of bars reveal the surprise. About 75 seconds.
+
+SCRIPT
+This is the main extra finding from our project. We measured a complete training step, including forward propagation, backward propagation, and Adam. On the left, the explicit implementations take forty-four point two five milliseconds for LayerNorm and thirty-seven point two five for RMSNorm. That is a fifteen point eight percent saving. On the right, the built-in implementations take twenty-nine point four six and twenty-nine point five four milliseconds. Those times are effectively tied in this benchmark. Both are also faster than their explicit counterparts. We should not infer a universal explanation for kernel behavior from these timings alone. What the measurements establish is that the mathematical simplification does not guarantee a measurable end-to-end advantage across implementations. These measurements use random inputs for profiling. We did not complete full accuracy training for the built-in variants.
+
+SOURCES (not spoken)
+https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/profiling/summary.md
+https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/profile_norm.py
+
+
+SLIDE 10
+
+DELIVERY CUE (not spoken)
+End the main talk here. Appendices are for questions. About 60 seconds.
+
+SCRIPT
+We can now return to the opening question. In this reproduction, removing centering was compatible with the lowest observed final test error among our three runs. The qualitative ranking agreed with the paper. On speed, our answer is conditional: RMSNorm saved time with explicit operations, but the built-in versions had almost identical complete-step times. Those are two different kinds of evidence. The training runs tell us about accuracy and convergence under the chosen protocol. The profiling experiment tells us about implementation cost on this model and GPU. The next steps are to repeat the training seeds and to train the built-in variants fully. Our broader lesson from reproducing this work is that we need to check both the mathematical method and the software path that executes it. Thank you.
+
+SOURCES (not spoken)
+https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/results/summary.md
+https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/profiling/summary.md
+
+
+SLIDE 11
+
+DELIVERY CUE (not spoken)
+Backup only.
+
+SCRIPT
+These are the core protocol settings. The normalized models share a learning rate, while the no-normalization learning rate follows the reference choice. All variants use the same decay schedule. The final dense output normalizes across its ten features. See the repository for the full configuration and documented port differences.
+
+SOURCES (not spoken)
+https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/train.py
+https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/models.py
+https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/data.py
+
+
+SLIDE 12
+
+DELIVERY CUE (not spoken)
+Backup only. Keep the microbenchmark caveat explicit.
+
+SCRIPT
+The isolated normalization-layer timings show a larger percentage saving than the full training step. The layer results are sums of separate microbenchmarks, not a measured timeline decomposition, so we should not subtract them from the full step and interpret the remainder as an exact component cost. The no-normalization step reference is 22.91 milliseconds.
+
+SOURCES (not spoken)
+https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/profiling/summary.md
+
+
+SLIDE 13
+
+DELIVERY CUE (not spoken)
+Backup only.
+
+SCRIPT
+The project contributes a PyTorch reproduction, recorded training logs, results analysis, and an additional profiling comparison. These artifact pointers make the conclusions traceable. Each claim should be tied to the artifact that actually measures it. In particular, the built-in comparison supports a timing claim, not an accuracy claim.
+
+SOURCES (not spoken)
+https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/README.md
+
+
+SLIDE 14
+
+DELIVERY CUE (not spoken)
+Reference slide, not part of the timed talk.
+
+SCRIPT
+The paper motivates the reproduction, and the repository contains the experiment configuration and results. The original normalization and WeightNorm implementations inform the reconstructed setup. The conceptual illustrations are AI-generated and do not represent real dataset examples.
+
+SOURCES (not spoken)
+https://arxiv.org/abs/1910.07467
+https://github.com/zhixiao-zhang/RMSNorm-CIFAR-10-Repro/blob/dbf521357c079b951bf7cabe67f834326a86220e/README.md
